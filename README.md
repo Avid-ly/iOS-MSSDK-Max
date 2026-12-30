@@ -2,6 +2,8 @@
 
 适用于使用 MAX 聚合的 iOS 游戏。支持 iOS 13 及以上。Google 与 Google Ad Manager 共用 Google Mobile Ads 13.3.0。
 
+Swift Package Manager 和 CocoaPods 共用 [`5.0.1` 标签](https://github.com/Avid-ly/iOS-MSSDK-Max/tree/5.0.1)，分别读取 [Package.swift](Package.swift) 和 [MSSDKMax.podspec](MSSDKMax.podspec)。两种方式都会引入 MSSDK 5.0.1.0。
+
 同一个 Target 只选用一种接入方式和一套聚合。迁移时移除原有的 MSSDK、聚合 SDK 和 Adapter，避免重复链接。
 
 ## 通过 Swift Package Manager 接入
@@ -17,19 +19,22 @@ https://github.com/Avid-ly/iOS-MSSDK-Max.git
 
 ## 通过 CocoaPods 接入
 
-[MSSDKMax.podspec](MSSDKMax.podspec) 发布到 Avid-ly 的 Specs 索引后，按以下示例接入。聚合 Pod 与 SPM 共用 `5.0.1` 标签，依赖核心 Pod `MSSDK 5.0.1.0`。该标签中没有 Podspec，请通过 Specs 索引安装，避免在 Podfile 中直接指定 `:git`。
+聚合包尚未发布到 Avid-ly 的 Specs 索引，目前可直接从 Git 标签安装。请在 Podfile 中保留以下两个源，分别用于解析核心库 `MSSDK 5.0.1.0` 和第三方依赖。
 
 ```ruby
 source 'https://github.com/Avid-ly/iOS-CocoaPods-Spec.git'
 source 'https://github.com/CocoaPods/Specs.git'
+platform :ios, '13.0'
 
 target 'Game' do
   use_frameworks!
-  pod 'MSSDKMax', '5.0.1'
+  pod 'MSSDKMax', :git => 'https://github.com/Avid-ly/iOS-MSSDK-Max.git', :tag => '5.0.1'
 end
 ```
 
-将 `Game` 换成实际 Target 名，运行 `pod install --repo-update`，打开生成的 `.xcworkspace`。保留 `$(inherited)` 和 `-ObjC`，按广告平台要求配置 Info.plist。
+将 `Game` 换成实际 Target 名。已有 Podfile 的项目可将 `pod` 声明加入现有 Target。运行 `pod install --repo-update` 后打开生成的 `.xcworkspace`，保留 `$(inherited)` 和 `-ObjC`，按广告平台要求配置 Info.plist。
+
+聚合包发布到 Specs 索引后，可将上面的 `pod` 声明替换为 `pod 'MSSDKMax', '5.0.1'`。
 
 ## 检查接入
 
